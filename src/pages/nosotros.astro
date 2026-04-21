@@ -1,0 +1,656 @@
+---
+import '../styles/global.css';
+
+const equipo = [
+  {
+    nombre: 'Equipo de Reparación',
+    rol: 'Técnicos certificados',
+    descripcion: 'Especialistas en diagnóstico modular, recuperación de componentes y reparación justa con garantía incluida.',
+    icono: 'wrench'
+  },
+  {
+    nombre: 'Equipo AI & Depósito',
+    rol: 'Ingeniería de sistemas',
+    descripcion: 'Desarrollan y mantienen el sistema de visión artificial para clasificación automática de e-waste en tiempo real.',
+    icono: 'bot'
+  },
+  {
+    nombre: 'Educación Comunitaria',
+    rol: 'Facilitadores y docentes',
+    descripcion: 'Diseñan y facilitan mini-cursos de reparación para empoderar a la comunidad con conocimiento técnico accesible.',
+    icono: 'graduation-cap'
+  },
+  {
+    nombre: 'Logística B2B',
+    rol: 'Gestión corporativa',
+    descripcion: 'Coordinan convenios con empresas para la recolección certificada y trazabilidad del equipo tecnológico desgastado.',
+    icono: 'building-2'
+  }
+];
+
+const valores = [
+  { icono: 'eye', titulo: 'Transparencia', texto: 'Diagnóstico escrito antes de tocar el equipo. Sin cobros sorpresa, sin letra chica.' },
+  { icono: 'heart', titulo: 'Accesibilidad', texto: 'Reparación justa en precio y trato. La tecnología debe ser usable por todos, no solo por quien puede comprar nueva.' },
+  { icono: 'infinity', titulo: 'Circularidad', texto: 'Ningún componente termina en un basurero si tiene otra vida útil. Canibalización, recuperación y reintegración al ciclo.' },
+  { icono: 'users', titulo: 'Comunidad', texto: 'El conocimiento de reparación debe ser compartido, no guardado. Talleres, cursos y cultura del derecho a reparar.' }
+];
+
+const hitos = [
+  { año: '2024', evento: 'Inicio del proyecto de ingeniería con el modelo Spaceship como base conceptual.' },
+  { año: '2025', evento: 'Primer prototipo del depósito AI con visión artificial. Validación con 3 empresas piloto B2B.' },
+  { año: '2026', evento: 'Apertura del quiosco físico en CDMX y lanzamiento de los primeros mini-cursos comunitarios.' },
+  { año: '2027', evento: 'Meta: red de 5 quioscos en CDMX, 500 dispositivos reparados y 1,000 kg de e-waste formalizado.' }
+];
+
+const testimonios = [
+  {
+    quote: 'Si existiera un servicio confiable, accesible y cercano a mí que reparara mis aparatos con piezas originales y a un precio justo, lo usaría sin dudarlo. La confianza es el factor clave.',
+    autor: 'Alejandro Ríos Mendoza',
+    rol: 'Ingeniero en electrónica · consultor en durabilidad'
+  },
+  {
+    quote: 'Me sentí frustrado y un poco traicionado, como si me hubieran vendido algo desechable desde el principio.',
+    autor: 'Omar Mondragón',
+    rol: 'Caso real · diagnóstico de reparación inviable'
+  },
+  {
+    quote: 'Lo usaría y lo promovería activamente. Las condiciones innegociables: transparencia en las refacciones, garantías por escrito y prácticas laborales justas.',
+    autor: 'María José Chávez Pérez',
+    rol: 'Consultora en economía circular y gestión de e-waste'
+  },
+  {
+    quote: 'Lo usaría sin dudarlo. Diagnóstico transparente, precios preferenciales para estudiantes y garantía sobre la reparación.',
+    autor: 'Marco Antonio Martínez Reyes',
+    rol: 'Estudiante de ingeniería industrial · UNAM'
+  },
+  {
+    quote: 'La gente termina acumulando basura electrónica en casa por falta de opciones, por no saber cómo desecharla o por miedo a que roben su información.',
+    autor: 'Síntesis del informe de investigación',
+    rol: 'Hallazgo transversal · 24 entrevistas realizadas'
+  },
+  {
+    quote: 'Las empresas diseñan cadenas de servicio donde reparar es deliberadamente poco atractivo. Es una arquitectura de mercado, no una coincidencia.',
+    autor: 'Carlos Mendoza',
+    rol: 'Analista de mercado · consultor de industria'
+  }
+];
+
+const galeria = [
+  { src: '/images/foto-sede-1.jpg',      alt: 'Vista exterior de la sede de E-Waste Quiosco',              caption: 'Nuestra sede',                span: 'lg:col-span-7 lg:row-span-2' },
+  { src: '/images/foto-reparacion-1.jpg', alt: 'Técnico realizando reparación modular de un dispositivo',   caption: 'Zona de reparación',          span: 'lg:col-span-5' },
+  { src: '/images/foto-comunidad-1.jpg',  alt: 'Mini-curso comunitario de reparación electrónica',          caption: 'Educación comunitaria',        span: 'lg:col-span-5' },
+  { src: '/images/foto-reciclaje-1.jpg',  alt: 'Área de acopio y clasificación de residuos electrónicos',  caption: 'Depósito e-waste',            span: 'lg:col-span-7' }
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conócenos | E-Waste Quiosco</title>
+    <meta
+      name="description"
+      content="Conoce el equipo, la historia y los valores detrás de E-Waste Quiosco. Un proyecto de economía circular y Green Tech para combatir el Fast Tech desde adentro."
+    />
+    <meta name="theme-color" content="#111110" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+  </head>
+
+  <body class="min-h-screen bg-[#111110] text-[#e5e3df] antialiased">
+
+    <!-- ── SKIP LINK ──────────────────────────────────────────── -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[#39FF14] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-black"
+    >
+      Saltar al contenido
+    </a>
+
+    <!-- ── NAVBAR ────────────────────────────────────────────── -->
+    <header
+      id="navbar"
+      class="fixed top-0 z-50 w-full border-b border-white/10 bg-[#111110]/85 backdrop-blur-xl transition-all duration-300"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 sm:px-8 lg:px-12">
+
+        <a href="/" class="group flex items-center gap-3" aria-label="E-Waste Quiosco — inicio">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#39FF14]/35 bg-[#39FF14]/10 transition-all duration-300 group-hover:bg-[#39FF14]/20 group-hover:shadow-[0_0_25px_rgba(57,255,20,0.25)]">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 6h18M3 12h12M3 18h8" stroke="#39FF14" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="19" cy="18" r="3" stroke="#39FF14" stroke-width="2"/>
+              <path d="M19 15v-2" stroke="#39FF14" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <p class="text-sm font-black uppercase tracking-[0.18em] text-white">E-Waste Quiosco</p>
+            <p class="text-[11px] font-medium tracking-[0.12em] text-zinc-500">Economía Circular</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-7 md:flex" aria-label="Navegación principal">
+          <a href="/#servicios"  class="text-sm font-medium text-zinc-400 transition duration-200 hover:text-white">Servicios</a>
+          <a href="/#spaceship"  class="text-sm font-medium text-zinc-400 transition duration-200 hover:text-white">Modelo</a>
+          <a href="/#recicla"    class="text-sm font-medium text-zinc-400 transition duration-200 hover:text-white">Recicla y Gana</a>
+          <a href="/#cotizador"  class="text-sm font-medium text-zinc-400 transition duration-200 hover:text-white">Cotizador</a>
+          <a href="/nosotros"    class="text-sm font-medium text-[#39FF14]" aria-current="page">Conócenos</a>
+        </nav>
+
+        <a
+          href="/#cotizador"
+          class="hidden min-h-[44px] items-center justify-center rounded-full bg-[#39FF14] px-5 py-2.5 text-sm font-bold text-black neon-glow transition-all duration-300 hover:scale-[1.03] md:inline-flex"
+        >
+          Cotizar reparación
+        </a>
+
+        <button
+          id="menu-toggle"
+          class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 md:hidden"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <i data-lucide="menu" class="h-5 w-5 text-white"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#111110] px-6 py-4 md:hidden">
+        <nav class="flex flex-col gap-4" aria-label="Menú móvil">
+          <a href="/#servicios"  class="text-sm font-medium text-zinc-300 transition hover:text-white">Servicios</a>
+          <a href="/#spaceship"  class="text-sm font-medium text-zinc-300 transition hover:text-white">Modelo Spaceship</a>
+          <a href="/#recicla"    class="text-sm font-medium text-zinc-300 transition hover:text-white">Recicla y Gana</a>
+          <a href="/#cotizador"  class="text-sm font-medium text-zinc-300 transition hover:text-white">Cotizador</a>
+          <a href="/nosotros"    class="text-sm font-medium text-[#39FF14]" aria-current="page">Conócenos</a>
+          <a
+            href="/#cotizador"
+            class="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#39FF14] px-5 py-2 text-sm font-bold text-black"
+          >
+            Cotizar reparación
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <!-- ── HERO ───────────────────────────────────────────── -->
+      <section class="relative isolate flex min-h-[72vh] items-end overflow-hidden pb-16 pt-28">
+        <div class="tech-grid absolute inset-0 -z-20 opacity-100"></div>
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(57,255,20,0.16)_0%,transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.04)_0%,transparent_50%)]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#39FF14]/30 to-transparent"></div>
+
+        <div class="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12">
+          <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div class="space-y-6">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/40 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-[#39FF14]">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-[#39FF14]"></span>
+                Nuestra historia
+              </div>
+
+              <h1 class="text-5xl font-black uppercase leading-[1.07] tracking-tight text-white sm:text-6xl lg:text-[5rem]">
+                No somos un taller.<br />
+                Somos una<br />
+                <span class="text-[#39FF14]">Spaceship</span>.
+              </h1>
+
+              <p class="max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+                Nacimos con una pregunta incómoda: ¿por qué en un mundo con tecnología suficiente,
+                seguimos tirando equipos que podrían funcionar años más? E-Waste Quiosco es la
+                respuesta práctica a esa pregunta.
+              </p>
+            </div>
+
+            <aside class="hidden flex-col gap-4 lg:flex" aria-label="Estadísticas clave">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-sm">
+                <p class="text-3xl font-black text-[#39FF14]">53.6M</p>
+                <p class="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-zinc-400">ton. e-waste / año</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center backdrop-blur-sm">
+                <p class="text-3xl font-black text-white">22%</p>
+                <p class="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-zinc-400">reciclado formal</p>
+              </div>
+              <div class="rounded-2xl border border-[#39FF14]/25 bg-[#39FF14]/10 p-5 text-center">
+                <p class="text-3xl font-black text-[#39FF14]">∞</p>
+                <p class="mt-1 text-xs font-medium uppercase tracking-[0.15em] text-zinc-300">ciclos posibles</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MISIÓN / VISIÓN ────────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            <article class="group card-hover rounded-[1.75rem] border border-white/10 bg-white/5 p-8 backdrop-blur-sm lg:col-span-2">
+              <div class="mb-5 flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 shadow-[0_0_18px_rgba(57,255,20,0.15)]">
+                  <i data-lucide="target" class="h-6 w-6 text-[#39FF14]"></i>
+                </div>
+                <p class="text-xs font-black uppercase tracking-[0.28em] text-[#39FF14] drop-shadow-[0_0_6px_rgba(57,255,20,0.6)]">Misión</p>
+              </div>
+              <h2 class="text-2xl font-black text-white sm:text-3xl">
+                Hacer la reparación tecnológica accesible, justa y trazable para cualquier persona en CDMX.
+              </h2>
+              <p class="mt-4 text-base leading-8 text-zinc-300">
+                Operamos un centro de acopio, reparación y reciclaje de dispositivos electrónicos bajo el
+                modelo de innovación Spaceship: donde no existe la basura, solo recursos finitos que deben
+                reutilizarse. Combatimos la obsolescencia programada y el Fast Tech desde dentro de la comunidad.
+              </p>
+            </article>
+
+            <article class="group card-hover rounded-[1.75rem] border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+              <div class="mb-5 flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 shadow-[0_0_18px_rgba(57,255,20,0.15)]">
+                  <i data-lucide="telescope" class="h-6 w-6 text-[#39FF14]"></i>
+                </div>
+                <p class="text-xs font-black uppercase tracking-[0.28em] text-[#39FF14] drop-shadow-[0_0_6px_rgba(57,255,20,0.6)]">Visión</p>
+              </div>
+              <h2 class="text-xl font-black text-white sm:text-2xl">
+                Ser la red de economía circular tecnológica de referencia en México para 2030.
+              </h2>
+              <p class="mt-4 text-sm leading-7 text-zinc-300">
+                5 quioscos activos en CDMX, depósitos AI en espacios públicos y convenios con las 100 empresas
+                tecnológicas más grandes del país.
+              </p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── HISTORIA / TIMELINE ──────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+
+            <div class="space-y-5 lg:sticky lg:top-28">
+              <span class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#39FF14]">
+                <i data-lucide="clock" class="h-3.5 w-3.5"></i>
+                Timeline
+              </span>
+              <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                De la pregunta incómoda al quiosco en operación.
+              </h2>
+              <p class="text-base leading-8 text-zinc-300">
+                E-Waste Quiosco comenzó como un proyecto de ingeniería con una pregunta de diseño y
+                evolucionó en un modelo de negocio circular con impacto real y medible.
+              </p>
+
+              <div class="wood-panel overflow-hidden rounded-[1.75rem] p-[1px] shadow-[0_0_30px_rgba(57,255,20,0.1)]">
+                <div class="rounded-[calc(1.75rem-1px)] bg-black/55 p-6 backdrop-blur-sm">
+                  <i data-lucide="rocket" class="mb-3 h-6 w-6 text-[#39FF14]"></i>
+                  <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#39FF14]">Spaceship Model</p>
+                  <p class="mt-2 text-base leading-7 text-zinc-200">
+                    En una nave espacial no existen los vertederos. Todo recurso es finito y debe circular.
+                    Esa es la lógica detrás de cada decisión que tomamos.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative space-y-6 pl-8">
+              <div class="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-[#39FF14]/60 via-[#39FF14]/20 to-transparent"></div>
+
+              {hitos.map((h, i) => (
+                <article class="group relative">
+                  <div class:list={[
+                    "absolute -left-8 top-5 flex h-[22px] w-[22px] items-center justify-center rounded-full border-2 transition-all duration-300",
+                    i === 2
+                      ? "border-[#39FF14] bg-[#39FF14] shadow-[0_0_16px_rgba(57,255,20,0.7)]"
+                      : "border-[#39FF14]/50 bg-[#111110] group-hover:border-[#39FF14] group-hover:shadow-[0_0_12px_rgba(57,255,20,0.5)]"
+                  ]}>
+                    {i === 2 && <div class="h-2 w-2 rounded-full bg-black"></div>}
+                  </div>
+
+                  <div class="card-hover rounded-[1.5rem] border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                    <div class="mb-3 flex flex-wrap items-center gap-3">
+                      <span class:list={[
+                        "rounded-full px-3 py-1 text-xs font-black uppercase tracking-[0.22em]",
+                        i === 2 ? "bg-[#39FF14] text-black" : "border border-[#39FF14]/30 bg-[#39FF14]/10 text-[#39FF14]"
+                      ]}>
+                        {h.año}
+                      </span>
+                      {i === 2 && (
+                        <span class="rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#39FF14]">
+                          Ahora
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-base leading-8 text-zinc-200">{h.evento}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VALORES ─────────────────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <header class="mb-12 max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#39FF14]">
+              <i data-lucide="star" class="h-3.5 w-3.5"></i>
+              Lo que nos mueve
+            </span>
+            <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Nuestros valores no son decoración. Son decisiones de diseño.
+            </h2>
+          </header>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            {valores.map((v) => (
+              <article class="group card-hover rounded-[1.75rem] border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div class="mb-4 flex items-center gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 shadow-[0_0_16px_rgba(57,255,20,0.12)] transition-shadow duration-300 group-hover:shadow-[0_0_28px_rgba(57,255,20,0.25)]">
+                    <i data-lucide={v.icono} class="h-6 w-6 text-[#39FF14]"></i>
+                  </div>
+                  <h3 class="text-xl font-black text-white">{v.titulo}</h3>
+                </div>
+                <p class="text-base leading-8 text-zinc-300">{v.texto}</p>
+                <div class="mt-4 h-px w-0 rounded-full bg-gradient-to-r from-[#39FF14]/60 to-transparent transition-all duration-500 group-hover:w-full"></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TESTIMONIOS ─────────────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <header class="mb-12 max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#39FF14]">
+              <i data-lucide="message-square-quote" class="h-3.5 w-3.5"></i>
+              Voces reales
+            </span>
+            <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Estas personas le dieron forma al proyecto.
+            </h2>
+            <p class="text-base leading-8 text-zinc-300">
+              Entrevistamos a ingenieros, estudiantes, amas de casa y empresarios. Todos compartieron
+              frustración, intención de reparar y ausencia de opciones confiables.
+            </p>
+          </header>
+
+          <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {testimonios.map((t) => (
+              <article class="group relative overflow-hidden rounded-[1.75rem] border border-white/12 bg-white/5 p-6 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#39FF14]/30 hover:bg-white/8">
+                <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(57,255,20,0.10),transparent_40%,rgba(255,255,255,0.03))] opacity-80"></div>
+                <div class="relative">
+                  <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#39FF14]/25 bg-[#39FF14]/10 text-2xl font-black leading-none text-[#39FF14]">
+                    "
+                  </div>
+                  <p class="text-sm leading-7 text-zinc-200 md:text-base">{t.quote}</p>
+                  <div class="mt-5 border-t border-white/10 pt-4">
+                    <p class="font-bold text-white">{t.autor}</p>
+                    <p class="text-xs text-zinc-500">{t.rol}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ── GALERÍA / NUESTRA SEDE ──────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <header class="mb-12 max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#39FF14]">
+              <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+              Nuestra sede
+            </span>
+            <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Un espacio para reparar, aprender y recircular.
+            </h2>
+           
+          </header>
+
+          <div class="grid auto-rows-[220px] gap-4 md:grid-cols-2 lg:grid-cols-12">
+            {galeria.map((foto) => (
+              <figure class:list={["group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5", foto.span]}>
+                <img
+                  src={foto.src}
+                  alt={foto.alt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/72 via-black/10 to-transparent"></div>
+                <figcaption class="absolute bottom-0 left-0 right-0 p-5">
+                  <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#39FF14]">{foto.caption}</p>
+                  <p class="mt-1 text-[11px] font-mono text-zinc-500">{foto.src}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ── EQUIPO ───────────────────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <header class="mb-12 max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-[#39FF14]">
+              <i data-lucide="users" class="h-3.5 w-3.5"></i>
+              El equipo
+            </span>
+            <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+              Personas que creen que reparar es un acto político.
+            </h2>
+            <p class="text-base leading-8 text-zinc-300">
+              Ingenieros, técnicos, educadores y gestores unidos por la misma convicción: la tecnología
+              debe durar, circular y empoderar.
+            </p>
+          </header>
+
+          <div class="grid gap-5 md:grid-cols-2">
+            {equipo.map((m) => (
+              <article class="group card-hover rounded-[1.75rem] border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 shadow-[0_0_18px_rgba(57,255,20,0.12)] transition-shadow duration-300 group-hover:shadow-[0_0_28px_rgba(57,255,20,0.25)]">
+                    <i data-lucide={m.icono} class="h-6 w-6 text-[#39FF14]"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#39FF14] drop-shadow-[0_0_5px_rgba(57,255,20,0.5)]">{m.rol}</p>
+                    <h3 class="mt-0.5 text-xl font-black text-white">{m.nombre}</h3>
+                  </div>
+                </div>
+                <p class="mt-4 text-base leading-8 text-zinc-300">{m.descripcion}</p>
+                <div class="mt-4 h-px w-0 rounded-full bg-gradient-to-r from-[#39FF14]/60 to-transparent transition-all duration-500 group-hover:w-full"></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA FINAL ───────────────────────────────────────── -->
+      <section class="border-t border-white/10 px-6 py-24 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-7xl">
+          <div class="overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#f4e5d0_0%,#d8b78a_35%,#1a1a1a_100%)] p-[1px] shadow-[0_0_40px_rgba(57,255,20,0.18)]">
+            <div class="grid gap-8 rounded-[calc(2rem-1px)] bg-[#111110]/92 px-8 py-12 sm:px-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+              <div class="space-y-4">
+                <p class="text-xs font-bold uppercase tracking-[0.28em] text-[#39FF14]">Únete al ciclo</p>
+                <h2 class="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                  Lleva tu equipo, repara, recicla o aprende. Todos los caminos llevan a menos basura.
+                </h2>
+                <p class="max-w-2xl text-base leading-8 text-zinc-300">
+                  Cada dispositivo reparado es una victoria pequeña en la guerra contra el Fast Tech.
+                  Empieza con uno.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-4 lg:items-end">
+                <a
+                  href="/#cotizador"
+                  class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#39FF14] px-9 py-4 text-base font-black text-black neon-glow transition-all duration-300 hover:scale-[1.04]"
+                >
+                  <i data-lucide="wrench" class="h-5 w-5"></i>
+                  Cotizar mi reparación
+                </a>
+                <a
+                  href="/#recicla"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:border-[#39FF14]/45 hover:bg-[#39FF14]/10"
+                >
+                  <i data-lucide="recycle" class="h-4 w-4 text-[#39FF14]"></i>
+                  Recicla y Gana
+                </a>
+                <p class="text-xs text-zinc-500">Sin compromisos · Diagnóstico honesto · Garantía incluida</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── FOOTER ─────────────────────────────────────────────── -->
+    <footer class="border-t border-white/10 bg-[#0d0d0c] px-6 py-14 sm:px-8 lg:px-12">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr] lg:gap-16">
+
+          <div class="space-y-5">
+            <a href="/" class="group flex items-center gap-3" aria-label="E-Waste Quiosco inicio">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 transition-all duration-300 group-hover:bg-[#39FF14]/20">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 6h18M3 12h12M3 18h8" stroke="#39FF14" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="19" cy="18" r="3" stroke="#39FF14" stroke-width="2"/>
+                  <path d="M19 15v-2" stroke="#39FF14" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="leading-tight">
+                <p class="text-sm font-black uppercase tracking-[0.18em] text-white">E-Waste Quiosco</p>
+                <p class="text-[11px] tracking-[0.1em] text-zinc-600">Economía Circular · Green Tech</p>
+              </div>
+            </a>
+            <p class="max-w-xs text-sm leading-7 text-zinc-500">
+              Reparamos, recuperamos y reciclamos tecnología para construir un ciclo productivo donde
+              nada termina como basura.
+            </p>
+            <address class="not-italic">
+              <ul class="space-y-2">
+                <li class="flex items-center gap-2 text-sm text-zinc-500">
+                  <i data-lucide="map-pin" class="h-4 w-4 shrink-0 text-[#39FF14]"></i>
+                  Ciudad de México, México
+                </li>
+                <li class="flex items-center gap-2 text-sm text-zinc-500">
+                  <i data-lucide="mail" class="h-4 w-4 shrink-0 text-[#39FF14]"></i>
+                  <a href="mailto:contacto@ewastequiosco.com" class="transition hover:text-white">
+                    contacto@ewastequiosco.com
+                  </a>
+                </li>
+              </ul>
+            </address>
+          </div>
+
+          <nav aria-label="Mapa del sitio">
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400">Navegación</p>
+            <ul class="space-y-3">
+              {[
+                { href: '/#servicios', label: 'Servicios' },
+                { href: '/#recicla',   label: 'Recicla y Gana' },
+                { href: '/#cotizador', label: 'Cotizador' },
+                { href: '/#spaceship', label: 'Modelo Spaceship' },
+                { href: '/nosotros',   label: 'Conócenos' }
+              ].map((link) => (
+                <li>
+                  <a href={link.href} class="text-sm text-zinc-500 transition-colors duration-200 hover:text-white">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-zinc-400">Empieza aquí</p>
+            <div class="flex flex-col gap-3">
+              <a
+                href="/#cotizador"
+                class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#39FF14] px-5 py-2.5 text-sm font-bold text-black neon-glow transition-all duration-300 hover:scale-[1.03]"
+              >
+                <i data-lucide="wrench" class="h-4 w-4"></i>
+                Cotizar reparación
+              </a>
+              <a
+                href="/#recicla"
+                class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:border-[#39FF14]/40 hover:bg-[#39FF14]/10"
+              >
+                <i data-lucide="recycle" class="h-4 w-4 text-[#39FF14]"></i>
+                Recicla y Gana
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-zinc-600">© 2026 E-Waste Quiosco · Todos los derechos reservados.</p>
+          <p class="inline-flex items-center gap-2 text-xs text-zinc-600">
+            <i data-lucide="leaf" class="h-3.5 w-3.5 text-[#39FF14]"></i>
+            Hecho con conciencia circular
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ── SCRIPTS ────────────────────────────────────────────── -->
+    <script>
+      // Lucide icons
+      document.addEventListener('DOMContentLoaded', () => {
+        const init = () => { if (typeof window.lucide !== 'undefined') window.lucide.createIcons(); };
+        init();
+        setTimeout(init, 300);
+      });
+
+      // Mobile menu
+      (() => {
+        const toggle   = document.getElementById('menu-toggle');
+        const menu     = document.getElementById('mobile-menu');
+        if (!toggle || !menu) return;
+        let open = false;
+
+        toggle.addEventListener('click', () => {
+          open = !open;
+          menu.classList.toggle('hidden', !open);
+          toggle.setAttribute('aria-expanded', String(open));
+          const icon = toggle.querySelector('[data-lucide]');
+          if (icon) {
+            icon.setAttribute('data-lucide', open ? 'x' : 'menu');
+            window.lucide?.createIcons();
+          }
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            open = false;
+            menu.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+            const icon = toggle.querySelector('[data-lucide]');
+            if (icon) { icon.setAttribute('data-lucide', 'menu'); window.lucide?.createIcons(); }
+          });
+        });
+      })();
+
+      // Navbar scroll shadow
+      (() => {
+        const navbar = document.getElementById('navbar');
+        if (!navbar) return;
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('shadow-[0_4px_30px_rgba(0,0,0,0.55)]', window.scrollY > 20);
+        }, { passive: true });
+      })();
+    </script>
+
+  </body>
+</html>
